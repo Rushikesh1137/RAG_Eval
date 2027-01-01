@@ -2,6 +2,7 @@ langchain-google-genai
 langchain-chroma 
 langchain-text-splitters 
 langchain-core 
+langchain-aws
 chromadb 
 google-genai 
 sentence-transformers 
