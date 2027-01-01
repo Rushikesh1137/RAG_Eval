@@ -1,0 +1,10 @@
+langchain-google-genai 
+langchain-chroma 
+langchain-text-splitters 
+langchain-core 
+chromadb 
+google-genai 
+sentence-transformers 
+deepeval 
+pytest 
+python-dotenv

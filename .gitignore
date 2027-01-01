@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local evaluation data and vector indexes
+.deepeval/
+chroma_store*/
+
+# macOS
+.DS_Store

@@ -1,0 +1,185 @@
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ 🚀 DeepEval Evaluation Results                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_0 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_1 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_2 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_3 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_4 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                          │
+│  ❌ test_case_5                                                                          │
+│  ├──   Input:              if a model tops all the benchmarks, why wouldn't i just       │
+│  │                         pick it for my project?                                       │
+│  │     Actual Output:      (generator not evaluated in this run)                         │
+│  │     Expected Output:    The model that tops the benchmarks isn't always the best      │
+│  │                         choice for your specific task. In the Zomato email-routing    │
+│  │                         example, model A was a big top-of-the-leaderboard model       │
+│  │                         that beat the smaller, cheaper model B on every benchmark,    │
+│  │                         so the obvious choice seemed to be model A. But when you      │
+│  │                         build your own golden dataset for your actual task and run    │
+│  │                         both models on it, the accuracy difference turns out to be    │
+│  │                         small, while the smaller model is much cheaper and faster.    │
+│  │                         So for that specific task the smaller, cheaper model is       │
+│  │                         the better value, even though it is weaker overall. If you    │
+│  │                         had relied only on benchmarks you would have chosen the       │
+│  │                         bigger model—it is the custom eval on your own data that      │
+│  │                         reveals the cheaper model is better for your work.            │
+│  └── Metrics                                                                             │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                         │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Recall    │ 0.60  │ 0.70      │ The score is 0.60 because      │
+│              │                      │       │           │ while nodes 3 and the last     │
+│              │                      │       │           │ node in retrieval context      │
+│              │                      │       │           │ support the core message       │
+│              │                      │       │           │ that benchmark performance     │
+│              │                      │       │           │ doesn't transfer to real       │
+│              │                      │       │           │ applications and that custom   │
+│              │                      │       │           │ evaluation is necessary, the   │
+│              │                      │       │           │ expected output contains       │
+│              │                      │       │           │ specific details (the Zomato   │
+│              │                      │       │           │ email-routing example with     │
+│              │                      │       │           │ models A and B from sentence   │
+│              │                      │       │           │ 2) that have no basis in the   │
+│              │                      │       │           │ retrieval context.             │
+│              │                      │       │           │ Additionally, sentence 3's     │
+│              │                      │       │           │ claim that the smaller model   │
+│              │                      │       │           │ is better value for that       │
+│              │                      │       │           │ specific task goes beyond      │
+│              │                      │       │           │ what the retrieval context     │
+│              │                      │       │           │ explicitly states.             │
+│        FAIL  │ Contextual Precision │ 0.68  │ 0.70      │ The score is 0.68 because      │
+│              │                      │       │           │ the irrelevant node is         │
+│              │                      │       │           │ ranked at the top position     │
+│              │                      │       │           │ (node 1), which                │
+│              │                      │       │           │ significantly impacts          │
+│              │                      │       │           │ precision since it appears     │
+│              │                      │       │           │ before all the relevant        │
+│              │                      │       │           │ nodes. However, the four       │
+│              │                      │       │           │ relevant nodes dominate        │
+│              │                      │       │           │ positions 2-5, providing       │
+│              │                      │       │           │ substantial cumulative         │
+│              │                      │       │           │ precision that prevents the    │
+│              │                      │       │           │ score from being lower. The    │
+│              │                      │       │           │ concentration of relevant      │
+│              │                      │       │           │ content in later positions     │
+│              │                      │       │           │ still achieves reasonable      │
+│              │                      │       │           │ overall contextual precision   │
+│              │                      │       │           │ despite the poor initial       │
+│              │                      │       │           │ ranking.                       │
+│                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                          │
+│  ❌ test_case_6                                                                          │
+│  ├──   Input:              what are the different ways an eval can actually be run?      │
+│  │     Actual Output:      (generator not evaluated in this run)                         │
+│  │     Expected Output:    An evaluation pipeline can be executed in one of three        │
+│  │                         ways, and the distinction is simply about who is carrying     │
+│  │                         out the eval. The first is programmatic, also called          │
+│  │                         deterministic—a program or code executes the evaluation.      │
+│  │                         The second is human—a human carries out the eval. The         │
+│  │                         third is model-graded, also called LLM-graded—an LLM          │
+│  │                         executes the evaluation. Any eval pipeline you build will     │
+│  │                         be run by one of these three: a program, a human, or an       │
+│  │                         LLM, and there's nothing beyond these three. For example,     │
+│  │                         in the Zomato email-classification system, the accuracy       │
+│  │                         was calculated through Python code, so that was a             │
+│  │                         programmatic eval.                                            │
+│  └── Metrics                                                                             │
+│       Status ┃ Metric               ┃ Score ┃ Threshold ┃ Reason                         │
+│      ━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
+│        FAIL  │ Contextual Recall    │ 0.33  │ 0.70      │ The score is 0.33 because      │
+│              │                      │       │           │ the 2nd node in retrieval      │
+│              │                      │       │           │ context supports the claim     │
+│              │                      │       │           │ about three ways to execute    │
+│              │                      │       │           │ evaluation pipelines           │
+│              │                      │       │           │ (sentences 1-4 in expected     │
+│              │                      │       │           │ output) - it explicitly        │
+│              │                      │       │           │ discusses programmatic         │
+│              │                      │       │           │ methods, LLM-graded            │
+│              │                      │       │           │ evaluation, and human-based    │
+│              │                      │       │           │ evaluation. However,           │
+│              │                      │       │           │ sentence 5's absolute claim    │
+│              │                      │       │           │ that 'there's nothing beyond   │
+│              │                      │       │           │ these three' is not            │
+│              │                      │       │           │ supported by any retrieval     │
+│              │                      │       │           │ context, and sentence 6's      │
+│              │                      │       │           │ specific Zomato                │
+│              │                      │       │           │ email-classification example   │
+│              │                      │       │           │ is also not found in the       │
+│              │                      │       │           │ retrieval contexts. The        │
+│              │                      │       │           │ retrieval context captures     │
+│              │                      │       │           │ the main point about three     │
+│              │                      │       │           │ evaluation methods but         │
+│              │                      │       │           │ misses supporting details      │
+│              │                      │       │           │ that make the expected         │
+│              │                      │       │           │ output complete.               │
+│        FAIL  │ Contextual Precision │ 0.50  │ 0.70      │ The score is 0.50 because      │
+│              │                      │       │           │ the only relevant node (Node   │
+│              │                      │       │           │ 2) is ranked at position 2     │
+│              │                      │       │           │ instead of position 1. While   │
+│              │                      │       │           │ "We discussed three things     │
+│              │                      │       │           │ in this video. Programmatic    │
+│              │                      │       │           │ methods, LLMEvalse-based as    │
+│              │                      │       │           │ a judge, and how to perform    │
+│              │                      │       │           │ eval with humans." directly    │
+│              │                      │       │           │ addresses the three ways an    │
+│              │                      │       │           │ eval can be run, it is         │
+│              │                      │       │           │ preceded by Node 1 which       │
+│              │                      │       │           │ discusses LMEvaluation         │
+│              │                      │       │           │ harness and custom evals -     │
+│              │                      │       │           │ irrelevant content about       │
+│              │                      │       │           │ benchmarks and tools. This     │
+│              │                      │       │           │ causes the precision to drop   │
+│              │                      │       │           │ to 1/2 = 0.50. If Node 2       │
+│              │                      │       │           │ were ranked first with the     │
+│              │                      │       │           │ relevant content about         │
+│              │                      │       │           │ programmatic, model-graded,    │
+│              │                      │       │           │ and human evaluation           │
+│              │                      │       │           │ methods, the score would be    │
+│              │                      │       │           │ perfect.                       │
+│                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_7 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_8 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_9 (Passed 2 metrics)                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_10 (Passed 2 metrics)                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_11 (Passed 2 metrics)                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_12 (Passed 2 metrics)                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_13 (Passed 2 metrics)                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ ✅ test_case_14 (Passed 2 metrics)                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────╮
+│ Aggregate Metrics                                                                        │
+│                                                                                          │
+│  Metric                  ┃ Average Score   ┃ Pass Rate                          ┃ Total  │
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━ │
+│  Contextual Recall       │ 0.93            │ 86.67% | passed=13 | failed=2      │ 15     │
+│  Contextual Precision    │ 0.89            │ 86.67% | passed=13 | failed=2      │ 15     │
+╰──────────────────────────────────────────────────────────────────────────────────────────╯
